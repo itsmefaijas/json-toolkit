@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON Toolkit — format, validate, convert to CSV</title>
+<meta name="description" content="Format, minify and validate JSON with exact error line and column, sort keys, browse a tree, query a path, and convert JSON to CSV and back. Runs in your browser.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>JSON Toolkit</h1><p>Format, validate, explore and convert JSON, all in your browser</p></header>
+<main>
+<section class="card">
+  <div class="row">
+    <label class="field">Indent<select id="indent"><option>2</option><option>4</option><option value="tab">Tab</option></select></label>
+    <label class="field"><span><input id="sort" type="checkbox"> Sort keys</span></label>
+    <button class="primary" id="fmt" type="button">Format</button>
+    <button id="min" type="button">Minify</button>
+    <button id="toCsv" type="button">JSON → CSV</button>
+    <button id="fromCsv" type="button">CSV → JSON</button>
+    <button id="sample" type="button">Sample</button>
+  </div>
+  <div class="cols">
+    <label class="field">Input<textarea id="input" spellcheck="false" placeholder='Paste JSON (or CSV for CSV → JSON)'></textarea></label>
+    <label class="field">Output<textarea id="output" spellcheck="false" readonly></textarea></label>
+  </div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><button id="copy" type="button">Copy output</button><button id="dl" type="button">Download output</button><label class="field">Open file<input id="file" type="file" accept=".json,.csv,.txt,application/json,text/csv"></label></div>
+</section>
+<section class="card">
+  <h2>Explore</h2>
+  <div class="row"><label class="field">Path<input id="path" placeholder="e.g. items[0].price or $.user.name"></label></div>
+  <pre id="qres" class="note"></pre>
+  <div class="tree" id="tree"></div>
+  <p class="note" id="stats"></p>
+  <p class="note">Tip: set a path such as <code>items</code> before JSON → CSV to convert just that list.</p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/json-toolkit">Source on GitHub</a> · MIT</footer>
+<script src="csv.js"></script><script src="jsontools.js"></script><script src="app.js"></script>
+</body></html>

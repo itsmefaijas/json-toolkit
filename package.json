@@ -1,0 +1,1 @@
+{ "name": "json-toolkit", "version": "1.0.0", "private": true, "description": "Browser JSON formatter, validator, tree view and CSV converter", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
