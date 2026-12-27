@@ -40,3 +40,36 @@ test('scanner agrees with JSON.parse', () => {
   for (const b of bad) assert.ok(J.errorOffset(b) >= 0, b);
   assert.equal(J.errorOffset('[1,]'), 3);
 });
+
+test('wildcard query', () => {
+  const v = { items: [{ p: 1 }, { p: 2 }, { q: 3 }] };
+  assert.deepEqual(J.query(v, 'items[*].p').value, [1, 2]);
+  assert.deepEqual(J.query(v, '$.items.*.q').value, [3]);
+});
+
+test('repair loose JSON', () => {
+  const r = J.repair("{\n  // note\n  name: 'Ali', tags: ['a', 'b',], ok: True, gone: None, /* x */ q: \"it's\",\n}");
+  assert.equal(r.ok, true);
+  assert.deepEqual(JSON.parse(r.text), { name: 'Ali', tags: ['a', 'b'], ok: true, gone: null, q: "it's" });
+  assert.deepEqual(r.fixes.sort(), ['Python words', 'comments', 'single quotes', 'trailing commas', 'unquoted keys']);
+  assert.equal(J.repair('{"a": [1, 2').ok, false);
+  assert.equal(JSON.parse(J.repair("{'a\"b': 'x'}").text)['a"b'], 'x');
+});
+
+test('diff two values', () => {
+  const d = J.diff({ a: 1, b: { c: 2 }, l: [1, 2], 'x y': 1 }, { a: 1, b: { c: 3, d: 4 }, l: [1], n: null });
+  assert.deepEqual(d, [
+    { path: '$.b.c', kind: 'changed', from: 2, to: 3 }, { path: '$.b.d', kind: 'added', to: 4 },
+    { path: '$.l[1]', kind: 'removed', from: 2 }, { path: "$['x y']", kind: 'removed', from: 1 }, { path: '$.n', kind: 'added', to: null }]);
+  assert.deepEqual(J.diff([1], [1]), []);
+});
+
+test('TypeScript and YAML', () => {
+  const ts = J.toTypeScript({ id: 1, items: [{ sku: 'a', price: 1 }, { sku: 'b', tag: null }], 'bad key': true }, 'order');
+  assert.match(ts, /export interface Item \{\n  sku: string;\n  price\?: number;\n  tag\?: null;\n\}/);
+  assert.match(ts, /export interface Order \{\n  id: number;\n  items: Item\[\];\n  "bad key": boolean;\n\}/);
+  assert.match(J.toTypeScript([1, 'a']), /export type RootValue = \(string \| number\)\[\];/);
+  assert.equal(J.toYaml({ a: 1, b: 'yes', c: [1, { d: 'x', e: [] }], f: {}, g: 'plain text', h: null }),
+    'a: 1\nb: "yes"\nc:\n  - 1\n  - d: x\n    e: []\nf: {}\ng: plain text\nh: null\n');
+  assert.equal(J.toYaml('12'), '"12"\n');
+});

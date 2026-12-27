@@ -23,6 +23,9 @@
     <button id="min" type="button">Minify</button>
     <button id="toCsv" type="button">JSON → CSV</button>
     <button id="fromCsv" type="button">CSV → JSON</button>
+    <button id="repair" type="button">Repair</button>
+    <button id="toYaml" type="button">JSON → YAML</button>
+    <button id="toTs" type="button">TypeScript types</button>
     <button id="sample" type="button">Sample</button>
   </div>
   <div class="cols">
@@ -34,11 +37,20 @@
 </section>
 <section class="card">
   <h2>Explore</h2>
-  <div class="row"><label class="field">Path<input id="path" placeholder="e.g. items[0].price or $.user.name"></label></div>
+  <div class="row"><label class="field">Path<input id="path" placeholder="e.g. items[0].price, items[*].sku or $.user.name"></label><label class="field">Find in tree<input id="find" placeholder="key or value"></label></div>
+  <p class="note">Click any key in the tree to put its path in the box above.</p>
   <pre id="qres" class="note"></pre>
   <div class="tree" id="tree"></div>
   <p class="note" id="stats"></p>
   <p class="note">Tip: set a path such as <code>items</code> before JSON → CSV to convert just that list.</p>
+</section>
+<section class="card">
+  <h2>Compare two JSON documents</h2>
+  <p class="note">The input above is the first document. Paste the second one here.</p>
+  <label class="field">Second document<textarea id="other" spellcheck="false" placeholder="Paste the other JSON"></textarea></label>
+  <div class="row"><button class="primary" id="compare" type="button">Compare</button></div>
+  <p id="cmpMsg" aria-live="polite"></p>
+  <ul class="diff" id="diff"></ul>
 </section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/json-toolkit">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>

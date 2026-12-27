@@ -99,3 +99,14 @@ textarea{width:100%;min-height:16rem;font-family:ui-monospace,Consolas,monospace
 .tree details{margin-left:1rem}.tree summary{cursor:pointer}.tree .leaf{margin-left:1rem}
 .k{color:#1E9FE6}.s{color:#2e8b57}.n{color:#b8860b}.b{color:#8e44ad}.z{color:#888}
 .ok{color:#2e8b57;font-weight:600}
+
+/* v3 features */
+.tree .k[data-path] { cursor: pointer; }
+.tree .k[data-path]:hover, .tree .k[data-path]:focus { text-decoration: underline; outline: none; }
+.tree .hit { background: rgba(255, 196, 0, .35); border-radius: 3px; }
+#other { min-height: 10rem; }
+.diff { list-style: none; padding: 0; margin: .5rem 0 0; font-size: .9rem; }
+.diff li { padding: .3rem .5rem; border-left: 3px solid var(--line); margin: .2rem 0; word-break: break-word; }
+.diff li.added { border-color: var(--ok); }
+.diff li.removed { border-color: var(--err); }
+.diff li.changed { border-color: var(--blue); }
